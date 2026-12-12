@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aarav Kumar Tripathy — Student Innovator in Thane</title>
-  <meta name="description" content="Aarav Kumar Tripathy is a Class 10 student innovator at Narayana E-Techno School in Thane focused on ionic thruster propulsion, AI and web development, and music production.">
+  <title>Aarav Kumar Tripathy — Propulsion, MHD &amp; Engineering Dossier</title>
+  <meta name="description" content="Engineering log and portfolio of Aarav Kumar Tripathy, Class 10 student at Narayana E-Techno School, Thane: Mach 3 MHD test vehicle proposal (iDEX), ionic thruster build, OmniRelate AI, ApnaWholesale on Odoo, and Estimated Tracks.">
   <link rel="canonical" href="https://aaravtri.github.io/">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "name": "Aarav Kumar Tripathy — Student Innovator in Thane",
+    "name": "Aarav Kumar Tripathy — Propulsion, MHD & Engineering Dossier",
     "url": "https://aaravtri.github.io/",
     "mainEntity": {
       "@type": "Person",
       "name": "Aarav Kumar Tripathy",
-      "description": "Class 10 student innovator at Narayana E-Techno School in Thane focused on ionic thruster propulsion, AI and web development, and music production.",
+      "description": "Class 10 student at Narayana E-Techno School in Thane working on magnetohydrodynamic (MHD) propulsion, ionic thrusters, AI web software, Odoo systems, and Phonk music production.",
       "url": "https://aaravtri.github.io/",
       "homeLocation": {
         "@type": "Place",
@@ -27,9 +27,13 @@
         "name": "Narayana E-Techno School, Thane"
       },
       "knowsAbout": [
+        "Magnetohydrodynamic (MHD) drive systems",
+        "High-acceleration supersonic test vehicles",
         "Ionic thruster propulsion",
-        "Aerospace and automobile engineering",
-        "AI and web development",
+        "High-voltage DC step-up power electronics",
+        "Aeronautics and automobile engineering",
+        "AI web applications",
+        "Odoo ERP database deployment",
         "Phonk music production"
       ],
       "sameAs": [
@@ -42,132 +46,513 @@
 
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0b0f17;
-      --card: #121826;
-      --border: #222c42;
-      --text: #eef2ff;
-      --muted: #9aa7c2;
-      --accent: #60a5fa;
+      --paper: #f3efe6;
+      --paper-deep: #e8e1d3;
+      --ink: #141413;
+      --ink-soft: #4a4741;
+      --rule: #1e1d1a;
+      --rule-light: rgba(20, 20, 19, 0.22);
+      --signal: #c43b1c;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --serif: Georgia, "Times New Roman", Times, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      font-family: var(--sans);
+      line-height: 1.55;
     }
-    main {
-      max-width: 780px;
+
+    .sheet {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 48px 20px 64px;
+      padding: 28px 22px 72px;
     }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
-      margin-bottom: 32px;
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
-      letter-spacing: -0.02em;
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
     }
-    h2 {
-      margin: 32px 0 12px;
-      font-size: 1.2rem;
-      color: var(--accent);
+
+    .stamp::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--signal);
+      display: inline-block;
     }
-    p, li { color: var(--muted); }
-    strong { color: var(--text); }
-    .lead {
-      margin: 0;
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-    .grid {
+
+    .masthead {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+      grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr);
+      gap: 28px;
+      padding: 36px 0 32px;
+      border-bottom: 2px solid var(--rule);
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
+
+    h1 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5.6vw, 4.3rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
     }
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      color: var(--text);
-    }
-    .card p {
+
+    .manifesto {
       margin: 0;
-      font-size: 0.94rem;
+      max-width: 58ch;
+      font-size: 1.03rem;
+      color: var(--ink-soft);
     }
+
+    .spec-strip {
+      border-left: 2px solid var(--rule);
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--rule-light);
+    }
+
+    .spec-row dt {
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    .spec-row dd {
+      margin: 0;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 6px 12px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"],
+    .filter-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      border-color: var(--signal);
+      box-shadow: inset 0 -3px 0 var(--signal);
+    }
+
+    .count-note {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    .ledger {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 230px;
+      gap: 24px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .entry.is-hidden {
+      display: none;
+    }
+
+    .entry-code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .entry-code strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--signal);
+      letter-spacing: 0.02em;
+    }
+
+    .entry-body h2 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .entry-body p {
+      margin: 0;
+      color: var(--ink-soft);
+      max-width: 64ch;
+    }
+
+    .entry-meta {
+      background: var(--paper-deep);
+      border-left: 3px solid var(--signal);
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+
+    .entry-meta div + div {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--rule-light);
+    }
+
+    .entry-meta span {
+      display: block;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      font-size: 0.68rem;
+    }
+
+    .lower-band {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 2px solid var(--rule);
+    }
+
+    .lower-band h3 {
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--signal);
+    }
+
+    .lower-band p {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+    }
+
+    .link-list li {
+      border-bottom: 1px dashed var(--rule-light);
+      padding: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     a {
-      color: var(--accent);
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--signal);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      background: var(--signal);
+      color: var(--paper);
       text-decoration: none;
     }
-    a:hover { text-decoration: underline; }
+
     footer {
-      margin-top: 40px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--muted);
+      margin-top: 38px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 860px) {
+      .masthead,
+      .entry,
+      .lower-band {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-strip {
+        border-left: none;
+        border-top: 2px solid var(--rule);
+        padding-left: 0;
+        padding-top: 20px;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Aarav Kumar Tripathy</h1>
-      <p class="lead">Class 10 student innovator at Narayana E-Techno School in Thane focused on ionic thruster propulsion, AI and web development, and music production.</p>
+  <div class="sheet">
+    <div class="topbar">
+      <div class="stamp">Dossier AKT-2026 // Public Technical Index</div>
+      <div>Thane, Maharashtra, IN &nbsp;|&nbsp; 19.2183° N, 72.9781° E</div>
+    </div>
+
+    <header class="masthead">
+      <div>
+        <h1>Aarav Kumar<br>Tripathy</h1>
+        <p class="manifesto">
+          Class 10 student at Narayana E-Techno School in Thane documenting experimental propulsion systems, magnetohydrodynamic (MHD) drive concepts, high-voltage power electronics, AI web tooling, Odoo database deployment, and independent Phonk production.
+        </p>
+      </div>
+
+      <dl class="spec-strip">
+        <div class="spec-row">
+          <dt>Institution</dt>
+          <dd>Narayana E-Techno, Thane</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Grade</dt>
+          <dd>Class 10</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Primary Track</dt>
+          <dd>Aeronautics &amp; Automobile</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Propulsion Group</dt>
+          <dd>Team ASH / A</dd>
+        </div>
+      </dl>
     </header>
 
-    <section aria-labelledby="about">
-      <h2 id="about">Background &amp; Education</h2>
-      <ul>
-        <li><strong>Education:</strong> Class 10 student at <strong>Narayana E-Techno School, Thane</strong> (Maharashtra, India).</li>
-        <li><strong>Focus Areas:</strong> Ionic thruster propulsion, aerospace and automobile engineering, AI and web development, and Phonk music production.</li>
-        <li><strong>Long-Term Goal:</strong> Designing rocket thrusters, aircraft engines, and next-generation automobiles.</li>
-      </ul>
-    </section>
+    <div class="controls">
+      <div class="filter-bar" role="group" aria-label="Filter dossier entries">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (05)</button>
+        <button class="filter-btn" type="button" data-filter="propulsion" aria-pressed="false">Propulsion &amp; MHD</button>
+        <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">Software &amp; Systems</button>
+        <button class="filter-btn" type="button" data-filter="audio" aria-pressed="false">Audio</button>
+      </div>
+      <div class="count-note" id="visible-count">Showing 05 indexed records</div>
+    </div>
 
-    <section aria-labelledby="projects">
-      <h2 id="projects">Selected Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Ionic Thruster Propulsion</h3>
-          <p>Experimental high-voltage DC step-up propulsion build and a high-acceleration supersonic test vehicle prototype proposal submitted under the iDEX framework.</p>
-        </article>
-        <article class="card">
-          <h3>OmniRelate</h3>
-          <p>Browser-based AI web application designed to analyze and relate arbitrary text inputs across multiple structured reasoning lenses.</p>
-        </article>
-        <article class="card">
-          <h3>PocketBrain</h3>
-          <p>Offline-first HTML AI interface built to query structured knowledge banks locally on mobile and desktop browsers.</p>
-        </article>
-        <article class="card">
-          <h3>Estimated Tracks</h3>
-          <p>Independent YouTube music channel featuring original Phonk tracks and audio experiments.</p>
-        </article>
+    <main class="ledger">
+      <article class="entry" data-category="propulsion">
+        <div class="entry-code">
+          <strong>REG-01</strong>
+          PROPULSION<br>OCT–NOV 2026
+        </div>
+        <div class="entry-body">
+          <h2>Supersonic MHD Test Vehicle Proposal (iDEX)</h2>
+          <p>
+            Authored and submitted a technical engineering proposal under India's Innovations for Defence Excellence (iDEX) framework outlining a high-acceleration supersonic test vehicle aimed at Mach 3 velocities, driven by a high-voltage electrical and magnetohydrodynamic (MHD) propulsion architecture, with follow-up correspondence completed in November 2026.
+          </p>
+        </div>
+        <aside class="entry-meta">
+          <div><span>Velocity Target</span>Mach 3 regime</div>
+          <div><span>Drive Concept</span>High-voltage MHD</div>
+          <div><span>Framework</span>iDEX submission</div>
+        </aside>
+      </article>
+
+      <article class="entry" data-category="propulsion">
+        <div class="entry-code">
+          <strong>REG-02</strong>
+          PROPULSION<br>APR 2026+
+        </div>
+        <div class="entry-body">
+          <h2>Ionic Thruster &amp; High-Voltage Step-Up Bench Build</h2>
+          <p>
+            Hardware experimentation under Team ASH/A centered on electrohydrodynamic / ionic thrust generation using a high-voltage DC step-up converter module to study corona discharge, field geometry, and electrode layout on a compact bench setup.
+          </p>
+        </div>
+        <aside class="entry-meta">
+          <div><span>Power Stage</span>HV DC step-up module</div>
+          <div><span>Domain</span>Ionic / EHD thrust</div>
+          <div><span>Unit</span>Team ASH / A</div>
+        </aside>
+      </article>
+
+      <article class="entry" data-category="software">
+        <div class="entry-code">
+          <strong>REG-03</strong>
+          SOFTWARE<br>NOV 2026
+        </div>
+        <div class="entry-body">
+          <h2>OmniRelate AI</h2>
+          <p>
+            Browser-based AI web application powered by Gemini (<code>gemini-3-flash-preview</code>) that maps connections across arbitrary input strings using five structured cognitive lenses paired with live string telemetry.
+          </p>
+        </div>
+        <aside class="entry-meta">
+          <div><span>Runtime</span>Browser + Gemini API</div>
+          <div><span>Analysis Mode</span>Five cognitive lenses</div>
+          <div><span>Output</span>Cross-string telemetry</div>
+        </aside>
+      </article>
+
+      <article class="entry" data-category="software">
+        <div class="entry-code">
+          <strong>REG-04</strong>
+          SYSTEMS<br>JUN 2026
+        </div>
+        <div class="entry-body">
+          <h2>ApnaWholesale — Odoo Database Deployment</h2>
+          <p>
+            Configured and launched business database instances for ApnaWholesale (including <code>ApnaWholesale1</code>) on the Odoo platform to structure wholesale operations and catalog workflows.
+          </p>
+        </div>
+        <aside class="entry-meta">
+          <div><span>Platform</span>Odoo</div>
+          <div><span>Instances</span>ApnaWholesale / 1</div>
+          <div><span>Scope</span>Operational setup</div>
+        </aside>
+      </article>
+
+      <article class="entry" data-category="audio">
+        <div class="entry-code">
+          <strong>REG-05</strong>
+          AUDIO<br>ACTIVE
+        </div>
+        <div class="entry-body">
+          <h2>Estimated Tracks</h2>
+          <p>
+            Independent YouTube music channel publishing original Phonk productions, bass-heavy arrangements, and iterative audio experiments.
+          </p>
+        </div>
+        <aside class="entry-meta">
+          <div><span>Channel</span>@EstimatedTracks</div>
+          <div><span>Genre</span>Phonk production</div>
+          <div><span>Format</span>Original releases</div>
+        </aside>
+      </article>
+    </main>
+
+    <section class="lower-band" aria-label="Trajectory and verified links">
+      <div>
+        <h3>Engineering Trajectory</h3>
+        <p>
+          Focused on aeronautics and automobile engineering with the long-term objective of developing rocket thrusters, aircraft engines, and manufacturing original automobiles.
+        </p>
+      </div>
+
+      <div>
+        <h3>Verified Endpoints</h3>
+        <ul class="link-list">
+          <li>
+            <span>GitHub Profile</span>
+            <a href="https://github.com/aaravtri" rel="me">github.com/aaravtri</a>
+          </li>
+          <li>
+            <span>YouTube Channel</span>
+            <a href="https://www.youtube.com/@EstimatedTracks" rel="me">@EstimatedTracks</a>
+          </li>
+          <li>
+            <span>Canonical Index</span>
+            <a href="https://aaravtri.github.io/">aaravtri.github.io</a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section aria-labelledby="profiles">
-      <h2 id="profiles">Profiles</h2>
-      <ul>
-        <li><a href="https://github.com/aaravtri" rel="me">GitHub — Aarav Kumar Tripathy</a></li>
-        <li><a href="https://www.youtube.com/@EstimatedTracks" rel="me">YouTube — Estimated Tracks</a></li>
-      </ul>
-    </section>
-
     <footer>
-      Aarav Kumar Tripathy · Thane, Maharashtra, India
+      <span>Aarav Kumar Tripathy</span>
+      <span>Rev 2026.12 // Thane, Maharashtra, India</span>
     </footer>
-  </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const entries = document.querySelectorAll('.entry');
+    const countNote = document.getElementById('visible-count');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        let visible = 0;
+
+        buttons.forEach((other) => {
+          other.setAttribute('aria-pressed', String(other === btn));
+        });
+
+        entries.forEach((entry) => {
+          const match = filter === 'all' || entry.dataset.category === filter;
+          entry.classList.toggle('is-hidden', !match);
+          if (match) visible += 1;
+        });
+
+        const padded = String(visible).padStart(2, '0');
+        countNote.textContent = `Showing ${padded} indexed record${visible === 1 ? '' : 's'}`;
+      });
+    });
+  </script>
 </body>
 </html>
