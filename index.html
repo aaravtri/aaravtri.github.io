@@ -3,110 +3,614 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aarav Kumar Tripathy — Dossier AKT-2026</title>
-  <meta name="description" content="Class 10 student at Narayana E-Techno School in Thane documenting pulsed-power magnetohydrodynamic (MHD) propulsion concepts, needle-fuselage hypercar aerodynamics, The Big Break elastic-spacetime framework, benchtop prototypes, and interactive web builds." />
+  <title>Aarav Kumar Tripathy (aaravtri) — Propulsion, Aero, Cosmology &amp; Builds</title>
+  <meta
+    name="description"
+    content="Portfolio and research archive of Aarav Kumar Tripathy (aaravtri): MHD shockwave kinetic projectile proposals (Mach 3 &amp; Mach 32), needle-fuselage hypercar concept, The Big Break elastic spacetime model, and benchtop builds."
+  />
+  <meta name="geo.position" content="19.2183;72.9781" />
+  <meta name="ICBM" content="19.2183, 72.9781" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Aarav Kumar Tripathy",
+      "alternateName": "aaravtri",
+      "url": "https://aaravtri.github.io/",
+      "sameAs": [
+        "https://github.com/aaravtri"
+      ],
+      "description": "Student builder exploring pulsed-power MHD propulsion concepts, aerodynamic vehicle design, elastic-medium cosmology, 3D prototypes, and single-file web apps."
+    }
+  }
+  </script>
+
   <style>
     :root {
       --paper: #f7f4ed;
-      --paper-2: #efeae0;
-      --ink: #16181c;
-      --muted: #525866;
-      --rule: #d6d0c4;
-      --rule-strong: #1c1f24;
-      --accent: #b8291e;
-      --grid-line: rgba(22, 24, 28, 0.045);
+      --paper-warm: #efe9dc;
+      --card-bg: #fffdf9;
+      --ink: #15181e;
+      --muted: #545d6e;
+      --rule: #dcd3c2;
+      --rule-dark: #15181e;
+      --crimson: #c42b1c;
+      --cobalt: #1749d7;
+      --cobalt-deep: #1036a6;
       --max: 1120px;
       --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
       --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: var(--sans);
       background-color: var(--paper);
       background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        linear-gradient(rgba(21, 24, 30, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 24, 30, 0.04) 1px, transparent 1px);
       background-size: 32px 32px;
       color: var(--ink);
       line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    a:hover { color: var(--accent); }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 20px 24px 88px; }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, .mono {
+      font-family: var(--mono);
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px 22px 0;
+    }
+
     .topbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-      font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase;
-      padding: 12px 0 14px; border-bottom: 2px solid var(--rule-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 12px 0 14px;
+      border-bottom: 2px solid var(--rule-dark);
     }
-    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .sq-dot { width: 9px; height: 9px; background: var(--accent); display: inline-block; }
-    .coord-box { background: var(--paper-2); border: 1px solid var(--rule); padding: 2px 8px; }
-    .masthead {
-      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px;
-      padding: 36px 0 32px; border-bottom: 2px solid var(--rule-strong); align-items: start;
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .hero-title {
-      font-family: var(--serif); font-size: clamp(2.8rem, 6.2vw, 4.6rem); font-weight: 500;
-      line-height: 0.98; letter-spacing: -0.025em; margin-bottom: 20px;
+
+    .sq {
+      width: 9px;
+      height: 9px;
+      background: var(--crimson);
+      display: inline-block;
     }
-    .hero-summary { font-size: 1.02rem; color: var(--muted); max-width: 58ch; margin-bottom: 20px; }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .btn-link { display: inline-block; padding: 7px 12px; border: 1px solid var(--rule-strong); background: var(--paper); text-decoration: none; }
-    .btn-link:hover { background: var(--rule-strong); color: var(--paper); }
-    .meta-rail { border-left: 2px solid var(--rule-strong); padding-left: 24px; }
-    .meta-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
-    .meta-row:last-child { border-bottom: none; }
-    .meta-key { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
-    .meta-val { font-weight: 600; text-align: right; }
-    .filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 0; border-bottom: 1px solid var(--rule); }
-    .filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .coord-pill {
+      background: var(--paper-warm);
+      border: 1px solid var(--rule-dark);
+      padding: 2px 8px;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+    }
+
+    .nav-links a:hover {
+      color: var(--crimson);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 44px 0 36px;
+      border-bottom: 2px solid var(--rule-dark);
+    }
+
+    .sticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sticker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 11px;
+      border: 1.5px solid var(--rule-dark);
+      background: var(--card-bg);
+      box-shadow: 2px 2px 0 var(--rule-dark);
+    }
+
+    .sticker.accent {
+      background: #ffe97d;
+      transform: rotate(-1.5deg);
+    }
+
+    .sticker.blue {
+      background: #dce7ff;
+      transform: rotate(1.2deg);
+    }
+
+    .sticker.mint {
+      background: #d5f5ee;
+      transform: rotate(-0.8deg);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 64ch;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1.5px solid var(--rule-dark);
+      background: var(--card-bg);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 3px 3px 0 var(--rule-dark);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--rule-dark);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--cobalt-deep);
+    }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .snap-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--rule-dark);
+      padding: 16px;
+      box-shadow: 4px 4px 0 var(--rule-dark);
+      transition: transform 0.16s ease;
+    }
+
+    .snap-card:nth-child(odd) {
+      transform: rotate(-0.8deg);
+    }
+
+    .snap-card:nth-child(even) {
+      transform: rotate(0.8deg);
+    }
+
+    .snap-card:hover {
+      transform: rotate(0deg) translateY(-2px);
+    }
+
+    .snap-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--paper-warm);
+      border: 1px solid var(--rule-dark);
+      padding: 2px 7px;
+      margin-bottom: 8px;
+    }
+
+    .snap-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .snap-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 46px 0 12px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 8px;
+    }
+
+    .filter-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .filter-btn {
-      font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase;
-      padding: 8px 14px; border: 1px solid var(--rule-strong); background: transparent; color: var(--ink); cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 7px 13px;
+      border: 1.5px solid var(--rule-dark);
+      background: var(--card-bg);
+      color: var(--ink);
+      cursor: pointer;
     }
-    .filter-btn.active { background: var(--rule-strong); color: var(--paper); }
-    .index-count { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+    .filter-btn.active {
+      background: var(--rule-dark);
+      color: var(--paper);
+    }
+
+    .count-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     .entry {
-      display: grid; grid-template-columns: 150px minmax(0, 1.45fr) minmax(240px, 0.85fr);
-      gap: 28px; padding: 34px 0; border-bottom: 1px solid var(--rule); align-items: start;
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1.45fr) minmax(240px, 0.85fr);
+      gap: 24px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
     }
-    .entry.hidden { display: none; }
-    .reg-col { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-    .reg-id { font-weight: 700; font-size: 0.86rem; color: var(--accent); margin-bottom: 6px; }
-    .body-col h2 { font-family: var(--serif); font-size: clamp(1.55rem, 2.8vw, 2.1rem); font-weight: 500; line-height: 1.15; margin-bottom: 12px; }
-    .body-col p { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
-    .eq-strip { font-family: var(--mono); font-size: 0.82rem; background: var(--paper-2); border-left: 3px solid var(--accent); padding: 9px 12px; margin-top: 8px; overflow-x: auto; }
-    .spec-box { background: var(--paper-2); border: 1px solid var(--rule); padding: 16px 18px; }
-    .spec-item { padding: 8px 0; border-bottom: 1px solid var(--rule); }
-    .spec-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .spec-item:first-child { padding-top: 0; }
-    .spec-k { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-    .spec-v { font-family: var(--mono); font-size: 0.84rem; font-weight: 600; }
-    .sub-section { padding: 40px 0 8px; }
-    .sub-head { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-    .sub-title { font-family: var(--serif); font-size: 1.75rem; font-weight: 500; margin-bottom: 16px; }
-    .table-scroll { overflow-x: auto; border: 1px solid var(--rule-strong); background: var(--paper); margin-bottom: 28px; }
-    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.9rem; }
-    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
-    th { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--paper-2); border-bottom: 1px solid var(--rule-strong); }
-    tr:last-child td { border-bottom: none; }
-    td:first-child { font-family: var(--mono); font-size: 0.82rem; font-weight: 600; }
-    td { color: var(--muted); }
-    .pdf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .pdf-card { background: var(--paper); border: 1px solid var(--rule-strong); padding: 20px; }
-    .pdf-card h3 { font-family: var(--mono); font-size: 0.92rem; margin: 8px 0; }
-    .pdf-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
-    footer {
-      margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--rule-strong);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+
+    .entry.hidden {
+      display: none;
     }
+
+    .reg-col {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .reg-num {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    .body-col h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .body-col p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .eq-box {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--cobalt);
+      padding: 9px 12px;
+      color: var(--ink);
+      margin-top: 8px;
+      overflow-x: auto;
+    }
+
+    .spec-rail {
+      background: var(--card-bg);
+      border: 1.5px solid var(--rule-dark);
+      padding: 15px 17px;
+      box-shadow: 3px 3px 0 var(--rule-dark);
+    }
+
+    .spec-row {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-row:first-child {
+      padding-top: 0;
+    }
+
+    .spec-k {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .spec-v {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .tile {
+      border: 1.5px solid var(--rule-dark);
+      padding: 16px;
+      box-shadow: 3px 3px 0 var(--rule-dark);
+    }
+
+    .tile.t-yellow { background: #fff0a6; }
+    .tile.t-blue { background: #dbe7ff; }
+    .tile.t-mint { background: #d4f4ec; }
+    .tile.t-rose { background: #ffe0db; }
+
+    .tile-head {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .tile-sub {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .tile p {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--rule-dark);
+      background: var(--card-bg);
+      box-shadow: 4px 4px 0 var(--rule-dark);
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      background: var(--paper-warm);
+      border-bottom: 1.5px solid var(--rule-dark);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td:first-child {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .pdf-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--rule-dark);
+      padding: 20px;
+      box-shadow: 4px 4px 0 var(--rule-dark);
+    }
+
+    .pdf-box h3 {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      margin: 6px 0 8px;
+    }
+
+    .pdf-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .closing-band {
+      margin-top: 64px;
+      background: var(--cobalt);
+      color: #ffffff;
+      border-top: 2px solid var(--rule-dark);
+      padding: 44px 22px;
+    }
+
+    .closing-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .closing-grid h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .closing-grid p, .closing-grid a {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.92rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .closing-grid a:hover {
+      text-decoration: underline;
+    }
+
+    .closing-base {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
     @media (max-width: 860px) {
-      .masthead { grid-template-columns: 1fr; }
-      .meta-rail { border-left: none; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 16px; }
-      .entry { grid-template-columns: 1fr; gap: 14px; }
+      .entry {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
     }
   </style>
 </head>
@@ -114,78 +618,116 @@
   <div class="wrap">
     <div class="topbar">
       <div class="topbar-left">
-        <span class="sq-dot" aria-hidden="true"></span>
+        <span class="sq" aria-hidden="true"></span>
         <span>DOSSIER AKT-2026 // PUBLIC TECHNICAL INDEX</span>
       </div>
       <div class="topbar-right">
         <span>THANE, MAHARASHTRA, IN</span>
         <span>|</span>
-        <span class="coord-box">19.2183° N, 72.9781° E</span>
+        <span class="coord-pill">19.2183° N, 72.9781° E</span>
       </div>
     </div>
 
-    <header class="masthead">
-      <div>
-        <h1 class="hero-title">Aarav Kumar<br />Tripathy</h1>
-        <p class="hero-summary">Class 10 student at Narayana E-Techno School in Thane documenting pulsed-power magnetohydrodynamic (MHD) propulsion concepts, needle-fuselage hypercar aerodynamics, The Big Break elastic-spacetime framework, benchtop prototypes, and interactive web builds.</p>
-        <div class="hero-links">
-          <a class="btn-link" href="#matrix">Spec Matrix</a>
-          <a class="btn-link" href="#pdfs">Proposal PDFs</a>
-          <a class="btn-link" href="https://github.com/aaravtri" target="_blank" rel="noopener noreferrer">GitHub (@aaravtri)</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#index">01 // Index</a>
+      <a href="#stack">02 // Tracks &amp; Tools</a>
+      <a href="#matrix">03 // Mach 3 vs 32</a>
+      <a href="#pdfs">04 // Proposal PDFs</a>
+      <a href="#connect">05 // Links</a>
+    </nav>
+
+    <header class="hero">
+      <div class="sticker-row">
+        <span class="sticker accent">TRL 1–2 Concepts</span>
+        <span class="sticker blue">40 kV MHD &amp; Aero</span>
+        <span class="sticker mint">The Big Break</span>
+      </div>
+      <h1>Aarav Kumar Tripathy</h1>
+      <p class="hero-sub">
+        Class 10 builder at Narayana E-Techno School in Thane turning wild propulsion physics,
+        needle-fuselage hypercar aero, elastic-spacetime cosmology (<em>The Big Break</em>), and
+        benchtop prototypes into documented projects.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#index">Browse Indexed Builds</a>
+        <a class="btn" href="#pdfs">Proposal PDFs</a>
+        <a class="btn" href="https://github.com/aaravtri" target="_blank" rel="noopener noreferrer">GitHub (@aaravtri)</a>
+      </div>
+
+      <div class="snapshot-grid">
+        <div class="snap-card">
+          <span class="snap-tag">Propulsion</span>
+          <div class="snap-title">Mach 3 &rarr; Mach 32</div>
+          <div class="snap-note">Pulsed 40 kV MHD shockwave kinetic launcher concept</div>
+        </div>
+        <div class="snap-card">
+          <span class="snap-tag">Aero Design</span>
+          <div class="snap-title">120 mm Needle Nose</div>
+          <div class="snap-note">Tandem canopy, Venturi sponsons &amp; turbine scoop</div>
+        </div>
+        <div class="snap-card">
+          <span class="snap-tag">Cosmology</span>
+          <div class="snap-title">The Big Break</div>
+          <div class="snap-note">Elastic spacetime fracture vs. saturation model</div>
+        </div>
+        <div class="snap-card">
+          <span class="snap-tag">Benchtop</span>
+          <div class="snap-title">Ionic &amp; 3D Builds</div>
+          <div class="snap-note">Corona thruster, R6 rigs &amp; single-file web tools</div>
         </div>
       </div>
-      <aside class="meta-rail">
-        <div class="meta-row">
-          <span class="meta-key">INSTITUTION</span>
-          <span class="meta-val">Narayana E-Techno, Thane</span>
-        </div>
-        <div class="meta-row">
-          <span class="meta-key">GRADE</span>
-          <span class="meta-val">Class 10</span>
-        </div>
-        <div class="meta-row">
-          <span class="meta-key">PRIMARY TRACK</span>
-          <span class="meta-val">Propulsion, Aero &amp; Cosmology</span>
-        </div>
-        <div class="meta-row">
-          <span class="meta-key">PROPULSION GROUP</span>
-          <span class="meta-val">Team ASH / A</span>
-        </div>
-      </aside>
     </header>
 
-    <div class="filter-bar">
-      <div class="filter-buttons" role="group" aria-label="Filter indexed records">
-        <button class="filter-btn active" data-filter="all">ALL (06)</button>
-        <button class="filter-btn" data-filter="propulsion">PROPULSION &amp; MHD</button>
-        <button class="filter-btn" data-filter="aero">AERO &amp; COSMOLOGY</button>
-        <button class="filter-btn" data-filter="software">SOFTWARE &amp; BUILDS</button>
+    <section id="index">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">01 // Indexed Research &amp; Builds</div>
+          <h2>Project &amp; Theory Ledger</h2>
+        </div>
       </div>
-      <div class="index-count" id="indexCount">SHOWING 06 INDEXED RECORDS</div>
-    </div>
 
-    <main id="records">
+      <div class="filter-bar">
+        <div class="filter-btns" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">ALL (06)</button>
+          <button class="filter-btn" data-filter="propulsion">PROPULSION &amp; MHD</button>
+          <button class="filter-btn" data-filter="aero">AERO &amp; COSMOLOGY</button>
+          <button class="filter-btn" data-filter="software">SOFTWARE &amp; BUILDS</button>
+        </div>
+        <div class="count-label" id="countLabel">SHOWING 06 INDEXED RECORDS</div>
+      </div>
+
       <article class="entry" data-category="propulsion">
         <div class="reg-col">
-          <div class="reg-id">REG-01</div>
-          <div>PROPULSION / TRL 1–2</div>
+          <div class="reg-num">REG-01</div>
+          <div>PROPULSION</div>
+          <div>TRL 1–2 CONCEPT</div>
         </div>
         <div class="body-col">
-          <h2>MHD Shockwave Kinetic Projectile — Mach 3 Vector</h2>
-          <p>Conceptual proposal framed around DRDO / iDEX Innovation Cell pathways (DRDO Dare to Dream and iDEX Open Innovation Challenge) for a short-range supersonic kinetic vector using a single 40 kV capacitor-bank discharge and microsecond spark-gap switch into a gas-filled breech instead of chemical propellants or multi-stage coilguns.</p>
-          <p>Helical electrodes twist the magnetic flux around the plasma armature (Z-pinch) before snapping outward past the magnetic choke point, driving a 15–20 cm 6061-T6 aluminum sphere-cone body inside a split polycarbonate/Delrin sabot with a hollowed rear for forward CG stability.</p>
-          <div class="eq-strip">E = 0.5 * C * V^2  |  P_B = B^2 / (2 * mu_0)</div>
+          <h3>MHD Shockwave Kinetic Projectile — Mach 3 Vector</h3>
+          <p>
+            Conceptual proposal aligned with DRDO / iDEX Innovation Cell tracks (DRDO Dare to Dream
+            and iDEX Open Innovation Challenge) for a short-range supersonic kinetic vector driven by a
+            40 kV capacitor bank and microsecond spark-gap switch into a gas-filled breech instead
+            of chemical propellants or multi-stage coilguns.
+          </p>
+          <p>
+            Helical electrodes twist magnetic flux around the plasma armature (Z-pinch) before
+            snapping outward past the magnetic choke point, accelerating a 15–20 cm 6061-T6
+            aluminum sphere-cone body inside a split polycarbonate/Delrin sabot with a hollowed rear
+            for forward CG stability.
+          </p>
+          <div class="eq-box">E = 0.5 * C * V^2 &nbsp;|&nbsp; P_B = B^2 / (2 * mu_0)</div>
         </div>
-        <aside class="spec-box">
-          <div class="spec-item">
+        <aside class="spec-rail">
+          <div class="spec-row">
             <div class="spec-k">VELOCITY TARGET</div>
             <div class="spec-v">Mach 3 (~1,023 m/s)</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">DRIVE CONCEPT</div>
             <div class="spec-v">40 kV Pulsed MHD Shockwave</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">BODY / SABOT</div>
             <div class="spec-v">6061-T6 + Delrin/PC</div>
           </div>
@@ -194,25 +736,35 @@
 
       <article class="entry" data-category="propulsion">
         <div class="reg-col">
-          <div class="reg-id">REG-02</div>
-          <div>PROPULSION / TRL 1–2</div>
+          <div class="reg-num">REG-02</div>
+          <div>PROPULSION</div>
+          <div>TRL 1–2 CONCEPT</div>
         </div>
         <div class="body-col">
-          <h2>Strategic MHD Kinetic System — Mach 32 Scaling</h2>
-          <p>Companion strategic concept scaling the pulsed MHD shockwave architecture from a benchtop 15–20 cm supersonic test article up to a 4.5 m – 6.0 m ultra-hypersonic vehicle regime (~10,900 m/s), using blunt nose curvature to sustain a detached bow shockwave and thermal air cushion.</p>
-          <p>Pairs a 5°–8° conical taper angle with ultra-high-temperature ceramics (HfB2 / ZrB2) in the scaled regime to address stagnation heating above 3,000 °C alongside a three-phase CAD/CFD, CNC/drop-test, and shadowgraph validation roadmap.</p>
-          <div class="eq-strip">PHASE I: 15–20 cm (Al 6061-T6) -&gt; PHASE II: 4.5–6.0 m (HfB2 / ZrB2)</div>
+          <h3>Strategic MHD Kinetic System — Mach 32 Scaling</h3>
+          <p>
+            Companion strategic concept scaling the pulsed MHD shockwave drive from a 15–20 cm
+            benchtop supersonic test article up to a 4.5 m – 6.0 m ultra-hypersonic vehicle regime
+            (~10,900 m/s), using blunt nose curvature to sustain a detached bow shockwave and
+            radiative thermal cushion.
+          </p>
+          <p>
+            Combines a 5°–8° conical taper angle with ultra-high-temperature ceramics (HfB<sub>2</sub> /
+            ZrB<sub>2</sub>) at Mach 32 for stagnation temperatures above 3,000 °C, organized across
+            CAD/CFD modeling, CNC/drop tests, and optical shadowgraph evaluation.
+          </p>
+          <div class="eq-box">PHASE I: 15–20 cm (Al 6061-T6) &rarr; PHASE II: 4.5–6.0 m (HfB2 / ZrB2)</div>
         </div>
-        <aside class="spec-box">
-          <div class="spec-item">
+        <aside class="spec-rail">
+          <div class="spec-row">
             <div class="spec-k">VELOCITY TARGET</div>
             <div class="spec-v">Mach 32 (~10,900 m/s)</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">NOSE CURVATURE</div>
             <div class="spec-v">0.45 m – 0.60 m (Phase II)</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">THERMAL REGIME</div>
             <div class="spec-v">&gt;3,000 °C Stagnation</div>
           </div>
@@ -221,24 +773,33 @@
 
       <article class="entry" data-category="aero">
         <div class="reg-col">
-          <div class="reg-id">REG-03</div>
-          <div>AERODYNAMICS / VEHICLE</div>
+          <div class="reg-num">REG-03</div>
+          <div>AERODYNAMICS</div>
+          <div>VEHICLE CONCEPT</div>
         </div>
         <div class="body-col">
-          <h2>Needle-Fuselage Hypercar Architecture</h2>
-          <p>Original aerodynamic vehicle concept focused on minimizing frontal area and managing underbody and rear wake flow: a downward-pointing 120 mm needle nose flows into a narrow 1+1 tandem fighter-jet canopy.</p>
-          <p>Detached airfoil sponsons channel Venturi airflow along the flanks, paired with solid carbon aero disc wheels, a concave scooped rear tail, a hexagonal turbine exhaust, and brushed titanium / forged carbon surface finishes.</p>
+          <h3>Needle-Fuselage Hypercar Architecture</h3>
+          <p>
+            Original ground-effect hypercar design built around frontal area reduction and clean
+            airflow routing: a downward-pointing 120 mm needle nose feeds a narrow 1+1 tandem
+            fighter-jet canopy.
+          </p>
+          <p>
+            Detached airfoil sponsons create Venturi underbody/flank channels alongside solid carbon
+            aero disc wheels, a concave scooped rear tail, a hexagonal turbine exhaust, and brushed
+            titanium / forged carbon finishes.
+          </p>
         </div>
-        <aside class="spec-box">
-          <div class="spec-item">
+        <aside class="spec-rail">
+          <div class="spec-row">
             <div class="spec-k">NOSE PROFILE</div>
             <div class="spec-v">120 mm Needle Nose</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">COCKPIT &amp; FLOW</div>
             <div class="spec-v">1+1 Tandem + Venturi Sponsons</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">EXHAUST</div>
             <div class="spec-v">Hexagonal Turbine + Scoop</div>
           </div>
@@ -247,24 +808,32 @@
 
       <article class="entry" data-category="aero">
         <div class="reg-col">
-          <div class="reg-id">REG-04</div>
-          <div>COSMOLOGY / THEORY</div>
+          <div class="reg-num">REG-04</div>
+          <div>COSMOLOGY</div>
+          <div>THEORETICAL MODEL</div>
         </div>
         <div class="body-col">
-          <h2>The Big Break — Elastic Spacetime Hypothesis</h2>
-          <p>Conceptual cosmology model treating cosmic space as an elastic medium subject to strain and tension rather than a passive geometric backdrop, contrasting a brittle fracture threshold against smooth nonlinear saturation.</p>
-          <p>Explores open research questions around how elastic stress-strain dynamics could connect with time-varying dark-energy behavior and shifts in effective gravitational coupling across cosmic expansion history.</p>
+          <h3>The Big Break — Elastic Spacetime Hypothesis</h3>
+          <p>
+            Exploratory cosmology framework treating cosmic space as an elastic medium under strain
+            and tension rather than a passive backdrop, comparing a brittle <em>fracture</em> endpoint
+            against smooth nonlinear <em>saturation</em>.
+          </p>
+          <p>
+            Investigates how elastic stress-strain dynamics could relate to time-varying dark-energy
+            behavior and variations in effective gravitational coupling across cosmic history.
+          </p>
         </div>
-        <aside class="spec-box">
-          <div class="spec-item">
+        <aside class="spec-rail">
+          <div class="spec-row">
             <div class="spec-k">MEDIUM MODEL</div>
             <div class="spec-v">Elastic Spacetime Strain</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">END REGIMES</div>
             <div class="spec-v">Fracture vs. Saturation</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">OBSERVABLE FOCUS</div>
             <div class="spec-v">Dark Energy &amp; Coupling</div>
           </div>
@@ -273,23 +842,27 @@
 
       <article class="entry" data-category="propulsion">
         <div class="reg-col">
-          <div class="reg-id">REG-05</div>
-          <div>HARDWARE / PROTOTYPE</div>
+          <div class="reg-num">REG-05</div>
+          <div>ELECTROHYDRODYNAMICS</div>
+          <div>BENCHTOP BUILD</div>
         </div>
         <div class="body-col">
-          <h2>Corona-Discharge Emitter Ionic Thruster</h2>
-          <p>Stationary benchtop electrohydrodynamic prototype constructed with aluminum and copper rings, a high-voltage DC boost module, and a LiPo power source for school science exhibition demonstration.</p>
+          <h3>Corona-Discharge Emitter Ionic Thruster</h3>
+          <p>
+            Stationary benchtop prototype built with aluminum and copper rings, a high-voltage DC
+            boost module, and a LiPo power source for science exhibition demonstration.
+          </p>
         </div>
-        <aside class="spec-box">
-          <div class="spec-item">
+        <aside class="spec-rail">
+          <div class="spec-row">
             <div class="spec-k">EMITTER STAGE</div>
             <div class="spec-v">Aluminum &amp; Copper Rings</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">POWER STAGE</div>
             <div class="spec-v">HV Boost + LiPo Pack</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">STATUS</div>
             <div class="spec-v">Benchtop Exhibition Build</div>
           </div>
@@ -298,34 +871,74 @@
 
       <article class="entry" data-category="software">
         <div class="reg-col">
-          <div class="reg-id">REG-06</div>
+          <div class="reg-num">REG-06</div>
           <div>WEB, 3D &amp; STORIES</div>
+          <div>ACTIVE ARCHIVE</div>
         </div>
         <div class="body-col">
-          <h2>Single-File Web Apps, 3D Rigs &amp; Story Worlds</h2>
-          <p>Zero-install browser utilities and interactive games alongside R6 character rigging in Blender, Roblox Studio, and Godot, plus original action-fantasy scripts and manga panel layouts for The Aegis Arc and Crimson Awakening.</p>
+          <h3>Single-File Web Apps, 3D Rigs &amp; Story Worlds</h3>
+          <p>
+            Zero-install browser utilities and interactive games alongside R6 character rigs in
+            Blender, Roblox Studio, and Godot, plus original action-fantasy scripts and manga panel
+            layouts for <em>The Aegis Arc</em> and <em>Crimson Awakening</em>.
+          </p>
         </div>
-        <aside class="spec-box">
-          <div class="spec-item">
+        <aside class="spec-rail">
+          <div class="spec-row">
             <div class="spec-k">WEB &amp; 3D STACK</div>
             <div class="spec-v">HTML/JS · Blender · Godot</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">STORY ARCS</div>
             <div class="spec-v">Aegis Arc · Crimson Awakening</div>
           </div>
-          <div class="spec-item">
+          <div class="spec-row">
             <div class="spec-k">HOSTING</div>
             <div class="spec-v">GitHub Pages (aaravtri)</div>
           </div>
         </aside>
       </article>
-    </main>
+    </section>
 
-    <section class="sub-section" id="matrix">
-      <div class="sub-head">07 // Comparative Specification Matrix</div>
-      <h2 class="sub-title">Phase I (Mach 3) vs. Phase II (Mach 32)</h2>
-      <div class="table-scroll">
+    <section id="stack">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">02 // Color-Blocked Capability Tiles</div>
+          <h2>Tracks &amp; Tools</h2>
+        </div>
+      </div>
+      <div class="tile-grid">
+        <div class="tile t-yellow">
+          <div class="tile-head">MHD &amp; Pulsed Power</div>
+          <div class="tile-sub">PROPULSION // TRL 1–2</div>
+          <p>40 kV capacitor discharge, helical Z-pinch flux compression, and sabot mechanics.</p>
+        </div>
+        <div class="tile t-blue">
+          <div class="tile-head">Hypercar Aero</div>
+          <div class="tile-sub">VEHICLE // CONCEPT</div>
+          <p>120 mm needle nose, 1+1 tandem canopy, Venturi sponsons, and turbine exhaust.</p>
+        </div>
+        <div class="tile t-mint">
+          <div class="tile-head">Cosmology Notes</div>
+          <div class="tile-sub">THE BIG BREAK // THEORY</div>
+          <p>Elastic spacetime strain, fracture vs. saturation regimes, and coupling questions.</p>
+        </div>
+        <div class="tile t-rose">
+          <div class="tile-head">Code, 3D &amp; Manga</div>
+          <div class="tile-sub">CREATIVE // BUILDS</div>
+          <p>Single-file HTML/JS apps, Blender R6 rigs, Godot/Roblox tests, and story arcs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">03 // Comparative Matrix</div>
+          <h2>Phase I (Mach 3) vs. Phase II (Mach 32)</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -340,7 +953,7 @@
               <td>Velocity Target</td>
               <td>Mach 3 (~1,023 m/s)</td>
               <td>Mach 32 (~10,900 m/s)</td>
-              <td>Bridges scaled benchtop speeds to ultra-hypersonic regimes.</td>
+              <td>Scales from benchtop supersonic tests to ultra-hypersonic regimes.</td>
             </tr>
             <tr>
               <td>Body Length</td>
@@ -358,12 +971,12 @@
               <td>Taper Half-Angle</td>
               <td>7° to 10°</td>
               <td>5° to 8°</td>
-              <td>Manages boundary-layer skin friction and mid-body heating.</td>
+              <td>Controls boundary-layer skin friction and mid-body heating.</td>
             </tr>
             <tr>
               <td>Primary Material</td>
               <td>6061-T6 Aluminum (~300–400 °C)</td>
-              <td>UHTCs: HfB2 / ZrB2 (&gt;3,000 °C)</td>
+              <td>UHTCs: HfB<sub>2</sub> / ZrB<sub>2</sub> (&gt;3,000 °C)</td>
               <td>Handles launch G-loads at Mach 3 and extreme thermal loads at Mach 32.</td>
             </tr>
           </tbody>
@@ -371,42 +984,69 @@
       </div>
     </section>
 
-    <section class="sub-section" id="pdfs">
-      <div class="sub-head">08 // Attached Technical Documents</div>
-      <h2 class="sub-title">Proposal PDFs in Repository Root</h2>
+    <section id="pdfs">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">04 // Repository Documents</div>
+          <h2>Proposal PDFs</h2>
+        </div>
+      </div>
       <div class="pdf-grid">
-        <article class="pdf-card">
-          <div class="reg-id">DOC-A // 5 PAGES</div>
+        <article class="pdf-box">
+          <div class="reg-num">DOC-A // 5 PAGES</div>
           <h3>Mach32_DRDO_Strategic_Proposal.pdf</h3>
-          <p>Comparative Phase I (Mach 3, 6061-T6 aluminum) and Phase II (Mach 32, HfB2/ZrB2) MHD shockwave projectile proposal.</p>
-          <div class="hero-links">
-            <a class="btn-link" href="./Mach32_DRDO_Strategic_Proposal.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-            <a class="btn-link" href="./Mach32_DRDO_Strategic_Proposal.pdf" download>Download</a>
+          <p>Comparative Phase I (Mach 3, 6061-T6 aluminum) and Phase II (Mach 32, HfB<sub>2</sub>/ZrB<sub>2</sub>) MHD shockwave projectile proposal.</p>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a class="btn btn-primary" href="./Mach32_DRDO_Strategic_Proposal.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            <a class="btn" href="./Mach32_DRDO_Strategic_Proposal.pdf" download>Download</a>
           </div>
         </article>
-        <article class="pdf-card">
-          <div class="reg-id">DOC-B // 5 PAGES</div>
+        <article class="pdf-box">
+          <div class="reg-num">DOC-B // 5 PAGES</div>
           <h3>Mach3_DRDO_Defence_Proposal.pdf</h3>
           <p>Short-range supersonic mass vector formulation (15–20 cm blunt sphere-cone, sabot interface, roadmap, and DRDO/iDEX pathways).</p>
-          <div class="hero-links">
-            <a class="btn-link" href="./Mach3_DRDO_Defence_Proposal.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-            <a class="btn-link" href="./Mach3_DRDO_Defence_Proposal.pdf" download>Download</a>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a class="btn btn-primary" href="./Mach3_DRDO_Defence_Proposal.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            <a class="btn" href="./Mach3_DRDO_Defence_Proposal.pdf" download>Download</a>
           </div>
         </article>
       </div>
     </section>
-
-    <footer>
-      <span>DOSSIER AKT-2026 // AARAV KUMAR TRIPATHY (@AARAVTRI)</span>
-      <span>19.2183° N, 72.9781° E // CONCEPTUAL RESEARCH (TRL 1–2)</span>
-    </footer>
   </div>
+
+  <footer class="closing-band" id="connect">
+    <div class="closing-inner">
+      <div class="closing-grid">
+        <div>
+          <h3>Currently</h3>
+          <p>Narayana E-Techno School, Thane (Class 10)</p>
+          <p>Team ASH / A &amp; TRL 1–2 MHD / Aero research</p>
+        </div>
+        <div>
+          <h3>Projects</h3>
+          <a href="#index">MHD Shockwave Kinetic Launcher</a>
+          <a href="#index">Needle-Fuselage Hypercar</a>
+          <a href="#index">The Big Break Cosmology</a>
+        </div>
+        <div>
+          <h3>Repositories &amp; Docs</h3>
+          <a href="https://github.com/aaravtri" target="_blank" rel="noopener noreferrer">GitHub (@aaravtri)</a>
+          <a href="./Mach32_DRDO_Strategic_Proposal.pdf" target="_blank" rel="noopener noreferrer">Mach 32 Proposal PDF</a>
+          <a href="./Mach3_DRDO_Defence_Proposal.pdf" target="_blank" rel="noopener noreferrer">Mach 3 Proposal PDF</a>
+        </div>
+      </div>
+      <div class="closing-base">
+        <span>DOSSIER AKT-2026 // AARAV KUMAR TRIPATHY (@AARAVTRI)</span>
+        <span>19.2183° N, 72.9781° E // CONCEPTUAL RESEARCH (TRL 1–2)</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
     (function () {
       const buttons = document.querySelectorAll(".filter-btn");
       const entries = document.querySelectorAll(".entry");
-      const counter = document.getElementById("indexCount");
+      const counter = document.getElementById("countLabel");
 
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -414,14 +1054,14 @@
           buttons.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
 
-          let visible = 0;
+          let shown = 0;
           entries.forEach((entry) => {
             const match = filter === "all" || entry.getAttribute("data-category") === filter;
             entry.classList.toggle("hidden", !match);
-            if (match) visible += 1;
+            if (match) shown += 1;
           });
 
-          counter.textContent = `SHOWING ${String(visible).padStart(2, "0")} INDEXED RECORDS`;
+          counter.textContent = `SHOWING ${String(shown).padStart(2, "0")} INDEXED RECORDS`;
         });
       });
     })();
