@@ -1,0 +1,154 @@
+{
+  "dossierCode": "DOSSIER AKT-2026 // PUBLIC TECHNICAL INDEX",
+  "locationText": "THANE, MAHARASHTRA, IN",
+  "coordinates": "19.2183° N, 72.9781° E",
+  "name": "Aarav Kumar Tripathy",
+  "handle": "aaravtri",
+  "summary": "Class 10 student at Narayana E-Techno School in Thane documenting pulsed-power magnetohydrodynamic (MHD) propulsion concepts, needle-fuselage hypercar aerodynamics, The Big Break elastic-spacetime framework, benchtop prototypes, and interactive web builds.",
+  "meta": [
+    { "key": "INSTITUTION", "val": "Narayana E-Techno, Thane" },
+    { "key": "GRADE", "val": "Class 10" },
+    { "key": "PRIMARY TRACK", "val": "Propulsion, Aero & Cosmology" },
+    { "key": "PROPULSION GROUP", "val": "Team ASH / A" }
+  ],
+  "entries": [
+    {
+      "reg": "REG-01",
+      "category": "propulsion",
+      "tagLine": "PROPULSION / TRL 1–2",
+      "title": "MHD Shockwave Kinetic Projectile — Mach 3 Vector",
+      "paragraphs": [
+        "Conceptual proposal framed around DRDO / iDEX Innovation Cell pathways (DRDO Dare to Dream and iDEX Open Innovation Challenge) for a short-range supersonic kinetic vector using a single 40 kV capacitor-bank discharge and microsecond spark-gap switch into a gas-filled breech instead of chemical propellants or multi-stage coilguns.",
+        "Helical electrodes twist the magnetic flux around the plasma armature (Z-pinch) before snapping outward past the magnetic choke point, driving a 15–20 cm 6061-T6 aluminum sphere-cone body inside a split polycarbonate/Delrin sabot with a hollowed rear for forward CG stability."
+      ],
+      "formula": "E = 0.5 * C * V^2  |  P_B = B^2 / (2 * mu_0)",
+      "specs": [
+        { "k": "VELOCITY TARGET", "v": "Mach 3 (~1,023 m/s)" },
+        { "k": "DRIVE CONCEPT", "v": "40 kV Pulsed MHD Shockwave" },
+        { "k": "BODY / SABOT", "v": "6061-T6 + Delrin/PC" }
+      ]
+    },
+    {
+      "reg": "REG-02",
+      "category": "propulsion",
+      "tagLine": "PROPULSION / TRL 1–2",
+      "title": "Strategic MHD Kinetic System — Mach 32 Scaling",
+      "paragraphs": [
+        "Companion strategic concept scaling the pulsed MHD shockwave architecture from a benchtop 15–20 cm supersonic test article up to a 4.5 m – 6.0 m ultra-hypersonic vehicle regime (~10,900 m/s), using blunt nose curvature to sustain a detached bow shockwave and thermal air cushion.",
+        "Pairs a 5°–8° conical taper angle with ultra-high-temperature ceramics (HfB2 / ZrB2) in the scaled regime to address stagnation heating above 3,000 °C alongside a three-phase CAD/CFD, CNC/drop-test, and shadowgraph validation roadmap."
+      ],
+      "formula": "PHASE I: 15–20 cm (Al 6061-T6) -> PHASE II: 4.5–6.0 m (HfB2 / ZrB2)",
+      "specs": [
+        { "k": "VELOCITY TARGET", "v": "Mach 32 (~10,900 m/s)" },
+        { "k": "NOSE CURVATURE", "v": "0.45 m – 0.60 m (Phase II)" },
+        { "k": "THERMAL REGIME", "v": ">3,000 °C Stagnation" }
+      ]
+    },
+    {
+      "reg": "REG-03",
+      "category": "aero",
+      "tagLine": "AERODYNAMICS / VEHICLE",
+      "title": "Needle-Fuselage Hypercar Architecture",
+      "paragraphs": [
+        "Original aerodynamic vehicle concept focused on minimizing frontal area and managing underbody and rear wake flow: a downward-pointing 120 mm needle nose flows into a narrow 1+1 tandem fighter-jet canopy.",
+        "Detached airfoil sponsons channel Venturi airflow along the flanks, paired with solid carbon aero disc wheels, a concave scooped rear tail, a hexagonal turbine exhaust, and brushed titanium / forged carbon surface finishes."
+      ],
+      "formula": "",
+      "specs": [
+        { "k": "NOSE PROFILE", "v": "120 mm Needle Nose" },
+        { "k": "COCKPIT & FLOW", "v": "1+1 Tandem + Venturi Sponsons" },
+        { "k": "EXHAUST", "v": "Hexagonal Turbine + Scoop" }
+      ]
+    },
+    {
+      "reg": "REG-04",
+      "category": "aero",
+      "tagLine": "COSMOLOGY / THEORY",
+      "title": "The Big Break — Elastic Spacetime Hypothesis",
+      "paragraphs": [
+        "Conceptual cosmology model treating cosmic space as an elastic medium subject to strain and tension rather than a passive geometric backdrop, contrasting a brittle fracture threshold against smooth nonlinear saturation.",
+        "Explores open research questions around how elastic stress-strain dynamics could connect with time-varying dark-energy behavior and shifts in effective gravitational coupling across cosmic expansion history."
+      ],
+      "formula": "",
+      "specs": [
+        { "k": "MEDIUM MODEL", "v": "Elastic Spacetime Strain" },
+        { "k": "END REGIMES", "v": "Fracture vs. Saturation" },
+        { "k": "OBSERVABLE FOCUS", "v": "Dark Energy & Coupling" }
+      ]
+    },
+    {
+      "reg": "REG-05",
+      "category": "propulsion",
+      "tagLine": "HARDWARE / PROTOTYPE",
+      "title": "Corona-Discharge Emitter Ionic Thruster",
+      "paragraphs": [
+        "Stationary benchtop electrohydrodynamic prototype constructed with aluminum and copper rings, a high-voltage DC boost module, and a LiPo power source for school science exhibition demonstration."
+      ],
+      "formula": "",
+      "specs": [
+        { "k": "EMITTER STAGE", "v": "Aluminum & Copper Rings" },
+        { "k": "POWER STAGE", "v": "HV Boost + LiPo Pack" },
+        { "k": "STATUS", "v": "Benchtop Exhibition Build" }
+      ]
+    },
+    {
+      "reg": "REG-06",
+      "category": "software",
+      "tagLine": "WEB, 3D & STORIES",
+      "title": "Single-File Web Apps, 3D Rigs & Story Worlds",
+      "paragraphs": [
+        "Zero-install browser utilities and interactive games alongside R6 character rigging in Blender, Roblox Studio, and Godot, plus original action-fantasy scripts and manga panel layouts for The Aegis Arc and Crimson Awakening."
+      ],
+      "formula": "",
+      "specs": [
+        { "k": "WEB & 3D STACK", "v": "HTML/JS · Blender · Godot" },
+        { "k": "STORY ARCS", "v": "Aegis Arc · Crimson Awakening" },
+        { "k": "HOSTING", "v": "GitHub Pages (aaravtri)" }
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "param": "Velocity Target",
+      "p1": "Mach 3 (~1,023 m/s)",
+      "p2": "Mach 32 (~10,900 m/s)",
+      "why": "Bridges scaled benchtop speeds to ultra-hypersonic regimes."
+    },
+    {
+      "param": "Body Length",
+      "p1": "15.0 cm – 20.0 cm",
+      "p2": "4.5 m – 6.0 m",
+      "why": "Compact bench sizing vs. full-scale strategic volume."
+    },
+    {
+      "param": "Nose Radius",
+      "p1": "1.8 cm – 2.2 cm (Sphere-Cone)",
+      "p2": "0.45 m – 0.60 m",
+      "why": "Detaches bow shockwave ahead of nose to form a thermal cushion."
+    },
+    {
+      "param": "Taper Half-Angle",
+      "p1": "7° to 10°",
+      "p2": "5° to 8°",
+      "why": "Manages boundary-layer skin friction and mid-body heating."
+    },
+    {
+      "param": "Primary Material",
+      "p1": "6061-T6 Aluminum (~300–400 °C)",
+      "p2": "UHTCs: HfB2 / ZrB2 (>3,000 °C)",
+      "why": "Handles launch G-loads at Mach 3 and extreme thermal loads at Mach 32."
+    }
+  ],
+  "pdfs": [
+    {
+      "code": "DOC-A // 5 PAGES",
+      "filename": "Mach32_DRDO_Strategic_Proposal.pdf",
+      "desc": "Comparative Phase I (Mach 3, 6061-T6 aluminum) and Phase II (Mach 32, HfB2/ZrB2) MHD shockwave projectile proposal."
+    },
+    {
+      "code": "DOC-B // 5 PAGES",
+      "filename": "Mach3_DRDO_Defence_Proposal.pdf",
+      "desc": "Short-range supersonic mass vector formulation (15–20 cm blunt sphere-cone, sabot interface, roadmap, and DRDO/iDEX pathways)."
+    }
+  ]
+}
