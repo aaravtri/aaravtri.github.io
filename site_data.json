@@ -1,88 +1,168 @@
 {
   "meta": {
-    "site_title": "Aarav Tripathy — Propulsion, Code & Builds",
+    "site_title": "aarav. — Propulsion, Code & Builds",
+    "brand_mark": "aarav.",
     "author": "Aarav Kumar Tripathy",
     "handle": "aaravtri",
     "location": "Thane / Mumbai, IN",
-    "status_badge": "Building prototypes & web apps",
-    "email": "mailto:your-email@example.com",
+    "status_badge": "Always building something",
+    "email": "tripathi.riya6677@gmail.com",
     "github_url": "https://github.com/aaravtri"
   },
+  "intro": {
+    "brand_name": "aarav.",
+    "tagline": "propulsion • code • hardware",
+    "badge": "PORTFOLIO // 2026"
+  },
   "hero": {
-    "eyebrow": "DOSSIER // 2026 EDITION",
-    "headline_prefix": "Designing",
-    "headline_italic": "high-speed machines,",
-    "headline_suffix": "interactive tools & bold ideas.",
-    "subtext": "Student researcher and builder exploring aerospace propulsion, automotive design, and zero-install browser engineering—iterated fast and built by eye.",
+    "eyebrow": "PORTFOLIO // 2026",
+    "headline_line_1": "I build",
+    "headline_italic": "machines & code",
+    "headline_line_2": "that actually move.",
+    "kinetic_ribbon": "I build wild ideas that actually work.",
+    "subtext": "Exploring aerospace propulsion, automotive design, hardware prototypes, and interactive web apps—iterated fast and engineered by eye.",
     "stickers": [
-      { "text": "MHD & THRUSTERS", "bg": "#1B4DFF", "text_color": "#FAF6EE", "rotate": "-4deg" },
-      { "text": "BUILT BY EYE", "bg": "#F7C948", "text_color": "#141414", "rotate": "3deg" },
-      { "text": "OPEN RESEARCH", "bg": "#FF6B4A", "text_color": "#FAF6EE", "rotate": "-2deg" }
-    ],
-    "marquee": [
-      "MHD PROPULSION",
-      "IONIC THRUSTERS",
-      "AUTOMOTIVE CONCEPTS",
-      "BROWSER SIMULATIONS",
-      "3D MODELING",
-      "SYSTEM PROTOTYPING"
+      { "text": "MHD & THRUSTERS", "bg": "#1B4DFF", "fg": "#FAF6EE", "rotate": "-4deg" },
+      { "text": "BUILT BY EYE", "bg": "#F7C948", "fg": "#141414", "rotate": "3deg" },
+      { "text": "ZERO-INSTALL APPS", "bg": "#FF6B4A", "fg": "#FAF6EE", "rotate": "-2deg" }
     ]
   },
-  "what_i_love": [
-    {
-      "title": "Propulsion & Aerodynamics",
-      "subtitle": "Mach-scale thinking",
-      "description": "Sketching nozzles, plasma-driven launchers, and experimental thrust rigs to understand how geometry shapes high-speed flow.",
-      "icon": "rocket",
-      "bg": "#1B4DFF",
-      "text_color": "#FAF6EE",
-      "rotate": "-1.2deg"
-    },
-    {
-      "title": "Hardware Prototyping",
-      "subtitle": "Build, test, iterate",
-      "description": "Turning raw aluminum, copper rings, and high-voltage modules into working benchtop demos—guided by spatial intuition.",
-      "icon": "spark",
-      "bg": "#F7C948",
-      "text_color": "#141414",
-      "rotate": "1.1deg"
-    },
-    {
-      "title": "Code & AI Sandboxes",
-      "subtitle": "Zero-install web apps",
-      "description": "Shipping lightweight HTML/CSS/JS apps, physics sandboxes, and interactive tools that run straight in any browser.",
-      "icon": "code",
-      "bg": "#FF6B4A",
-      "text_color": "#FAF6EE",
-      "rotate": "-0.8deg"
-    },
-    {
-      "title": "Design & Worldbuilding",
-      "subtitle": "Machines + stories",
-      "description": "Combining automotive styling, Blender 3D experiments, and original action-fantasy scripts into cohesive visual worlds.",
-      "icon": "star",
-      "bg": "#2CC894",
-      "text_color": "#141414",
-      "rotate": "1.4deg"
-    }
-  ],
+  "video_showcase": {
+    "kicker": "01 // PROJECT PREVIEWS",
+    "title_prefix": "Watch the builds",
+    "title_italic": "in action",
+    "subtitle": "Swap in your own .mp4 clips in assets/videos/ or paste any YouTube URL into site_data.json.",
+    "reels": [
+      {
+        "id": "reel-ionic",
+        "label": "Ionic Thruster Demo",
+        "tag": "HARDWARE",
+        "caption": "Corona-discharge emitter & concentric collector ring benchtop airflow test (Team ASH/A).",
+        "video_url": "",
+        "poster": "assets/images/ionic-thruster.jpg",
+        "demo_mode": "thruster"
+      },
+      {
+        "id": "reel-mhd",
+        "label": "MHD Launcher Concept",
+        "tag": "PROPULSION",
+        "caption": "High-acceleration supersonic test vehicle & multi-stage magnetohydrodynamic launch profile.",
+        "video_url": "",
+        "poster": "assets/images/mhd-launcher.jpg",
+        "demo_mode": "shockwave"
+      },
+      {
+        "id": "reel-web",
+        "label": "3D & Web Sandboxes",
+        "tag": "SOFTWARE",
+        "caption": "Interactive Three.js prototypes, browser tools, and AI aggregator apps built in VS Code.",
+        "video_url": "",
+        "poster": "assets/images/web-lab.jpg",
+        "demo_mode": "orbit"
+      }
+    ]
+  },
+  "capabilities": {
+    "kicker": "02 // CALL ME IF YOU NEED",
+    "title_prefix": "Built around",
+    "title_italic": "curiosity & craft",
+    "cards": [
+      {
+        "category": "PROPULSION & AERO",
+        "title": "Thrusters & High-Speed Flow",
+        "items": [
+          "De Laval Nozzle Geometry",
+          "MHD Launch Concepts",
+          "Ionic / Corona Emitters",
+          "Aerodynamic Prototyping"
+        ],
+        "icon": "rocket",
+        "bg": "#1B4DFF",
+        "fg": "#FAF6EE",
+        "rotate": "-1.2deg"
+      },
+      {
+        "category": "FRONTEND & TOOLS",
+        "title": "Interactive Web Apps",
+        "items": [
+          "HTML / CSS / JavaScript",
+          "Three.js 3D Scenes",
+          "Python Static Generators",
+          "AI Studio Prototypes"
+        ],
+        "icon": "code",
+        "bg": "#F7C948",
+        "fg": "#141414",
+        "rotate": "1.1deg"
+      },
+      {
+        "category": "HARDWARE & 3D",
+        "title": "Physical & Digital Models",
+        "items": [
+          "Benchtop Fabrication",
+          "Blender 3D & Rigging",
+          "Automotive Concepts",
+          "Iterative Eye-Measurement"
+        ],
+        "icon": "spark",
+        "bg": "#FF6B4A",
+        "fg": "#FAF6EE",
+        "rotate": "-0.9deg"
+      },
+      {
+        "category": "HOW I BUILD",
+        "title": "Fast Prototype Mindset",
+        "items": [
+          "Sketch First, Test Fast",
+          "First-Principles Thinking",
+          "Hardware + Code Crossover",
+          "Shipping Real Ventures"
+        ],
+        "icon": "star",
+        "bg": "#2CC894",
+        "fg": "#141414",
+        "rotate": "1.3deg"
+      }
+    ]
+  },
+  "love_marquee": {
+    "kicker": "BUILT AROUND WHAT I LOVE",
+    "row_1": [
+      { "name": "MHD Propulsion", "role": "RESEARCH" },
+      { "name": "Ionic Thrusters", "role": "HARDWARE" },
+      { "name": "Three.js", "role": "3D WEB" },
+      { "name": "Python", "role": "AUTOMATION" },
+      { "name": "Blender", "role": "3D MODELING" },
+      { "name": "De Laval Nozzles", "role": "AERODYNAMICS" }
+    ],
+    "row_2": [
+      { "name": "JavaScript", "role": "INTERACTIVE" },
+      { "name": "GitHub Actions", "role": "CI / CD" },
+      { "name": "Odoo", "role": "VENTURE" },
+      { "name": "Automotive Design", "role": "CONCEPTS" },
+      { "name": "AI Studio", "role": "PROTOTYPES" },
+      { "name": "Worldbuilding", "role": "STORIES" }
+    ]
+  },
   "projects": [
     {
       "id": "mhd-launcher",
       "dossier_code": "DOC-01",
-      "title": "MHD Supersonic Launcher Concept",
+      "title": "MHD Supersonic Launcher",
       "category": "Propulsion",
       "year": "2026",
       "status": "iDEX Proposal",
       "color": "#1B4DFF",
-      "summary": "Conceptual magnetohydrodynamic missile launcher and high-acceleration supersonic test vehicle architecture.",
-      "details": "Explores electromagnetic acceleration paired with high-output power transmission concepts for rapid launch profiles, documented as a formal engineering concept dossier.",
+      "image": "assets/images/mhd-launcher.jpg",
+      "video_url": "",
+      "summary": "Multi-stage magnetohydrodynamic missile launcher and high-acceleration supersonic test vehicle architecture.",
+      "details": "Designed as a formal engineering concept exploring electromagnetic acceleration, staging profiles, and power-delivery constraints for high-acceleration supersonic launches.",
       "highlights": [
-        "Focused on high-acceleration supersonic launch architecture",
-        "Analyzed power-delivery bottlenecks and thermal containment",
-        "Submitted as a technical concept under the iDEX Open Challenge"
+        "Submitted as a technical proposal under the iDEX defense innovation framework",
+        "Mapped multi-stage acceleration and thermal containment concepts",
+        "Structured as a complete engineering research dossier"
       ],
-      "tags": ["MHD", "Aerodynamics", "Defense Concept"],
+      "tags": ["MHD", "Supersonic", "iDEX"],
       "pdf_url": "docs/mhd-launcher-dossier.pdf",
       "live_url": "",
       "repo_url": "https://github.com/aaravtri"
@@ -90,17 +170,19 @@
     {
       "id": "ionic-thruster",
       "dossier_code": "DOC-02",
-      "title": "Corona-Discharge Ionic Thruster",
+      "title": "Corona Ionic Thruster",
       "category": "Propulsion",
       "year": "2026",
-      "status": "Hardware Prototype",
+      "status": "Working Prototype",
       "color": "#F7C948",
-      "summary": "Stationary electrohydrodynamic thruster built with aluminum/copper collector rings and high-voltage boost circuitry.",
-      "details": "Constructed with Team ASH/A for a 2026 science exhibition. Emitter-to-collector spacing and alignment were dialed in iteratively to maximize directional ion wind without arcing.",
+      "image": "assets/images/ionic-thruster.jpg",
+      "video_url": "",
+      "summary": "Solid-state electrohydrodynamic thruster built with concentric emitter/collector geometry and high-voltage boost circuitry.",
+      "details": "Built with Team ASH/A for a 2026 science exhibition. Emitter-to-collector spacing and ring symmetry were tuned iteratively by eye to generate measurable directional ion wind with zero moving parts.",
       "highlights": [
-        "Custom concentric aluminum and copper ring geometry",
-        "Powered by LiPo battery and DC high-voltage step-up module",
-        "Demonstrated silent directional airflow with zero moving parts"
+        "Custom concentric aluminum & copper collector ring assembly",
+        "High-voltage DC step-up converter module driving corona discharge",
+        "Silent directional thrust demonstrated live at exhibition"
       ],
       "tags": ["Electrostatics", "Hardware", "Team ASH/A"],
       "pdf_url": "",
@@ -110,19 +192,21 @@
     {
       "id": "browser-sandboxes",
       "dossier_code": "DOC-03",
-      "title": "Single-File Web Apps & AI Tools",
+      "title": "Web Games & AI Tools",
       "category": "Code & AI",
       "year": "2026",
       "status": "Active Lab",
       "color": "#FF6B4A",
-      "summary": "Collection of zero-install browser simulations, tiered AI interfaces, and interactive JavaScript experiments.",
-      "details": "Designed to run cleanly on restricted machines without admin installs—combining fast single-file HTML/CSS/JS architecture with modern UI polish.",
+      "image": "assets/images/web-lab.jpg",
+      "video_url": "",
+      "summary": "Zero-install browser simulations, Three.js experiments, and a multi-tier AI subscription aggregator web app.",
+      "details": "Engineered to run smoothly straight from the browser with zero local setup—combining interactive physics/3D graphics with clean, high-energy UI design.",
       "highlights": [
-        "Zero-dependency deployment directly on GitHub Pages",
-        "Interactive simulation sandboxes and AI wrapper prototypes",
-        "Built for instant iteration across desktop and mobile screens"
+        "Interactive HTML/CSS/JS and Three.js browser builds",
+        "Multi-tier AI subscription recommendation prototype",
+        "Automated Python + JSON + GitHub Actions deployment pipeline"
       ],
-      "tags": ["HTML/CSS/JS", "GitHub Pages", "AI Studio"],
+      "tags": ["Three.js", "HTML/CSS/JS", "AI Studio"],
       "pdf_url": "",
       "live_url": "https://aaravtri.github.io",
       "repo_url": "https://github.com/aaravtri"
@@ -130,17 +214,19 @@
     {
       "id": "apnawholesale",
       "dossier_code": "DOC-04",
-      "title": "ApnaWholesale Apparel Storefront",
+      "title": "ApnaWholesale Storefront",
       "category": "Ventures",
       "year": "2026",
       "status": "Live Venture",
       "color": "#2CC894",
-      "summary": "Online wholesale apparel catalog built on Odoo featuring curated ethnic and casual streetwear collections.",
-      "details": "Configured end-to-end as a live e-commerce database for wholesale apparel listings, structured for clean catalog browsing and order management.",
+      "image": "assets/images/apnawholesale.jpg",
+      "video_url": "",
+      "summary": "Live Odoo-powered wholesale apparel storefront showcasing curated ethnic wear, jackets, and casual shirts.",
+      "details": "Set up and managed independently on Odoo with structured product listings, categories, and storefront branding for real-world wholesale apparel.",
       "highlights": [
-        "Full catalog setup on Odoo with product categories",
-        "Features Chikankari kurtis, casual shirts, and outerwear",
-        "Built and managed independently from scratch"
+        "Full apparel catalog including Chikankari kurtis & moto jackets",
+        "Live Odoo database and storefront configuration",
+        "Built and operated independently as a real venture"
       ],
       "tags": ["Odoo", "E-Commerce", "Branding"],
       "pdf_url": "",
@@ -149,14 +235,13 @@
     }
   ],
   "footer": {
-    "eyebrow": "ALWAYS BUILDING",
-    "headline": "Got an ambitious machine, simulation, or wild idea?",
-    "subtext": "Browse the dossiers, check the repos, or reach out to collaborate.",
+    "eyebrow": "CURRENTLY // ALWAYS BUILDING",
+    "headline": "Have an interesting idea? Let's build it.",
+    "subtext": "Propulsion concepts, interactive web apps, 3D prototypes, or wild experiments—my inbox is always open.",
     "links": [
       { "label": "GitHub", "url": "https://github.com/aaravtri" },
-      { "label": "ApnaWholesale", "url": "https://apnawholesale1.odoo.com" },
-      { "label": "Email Me", "url": "mailto:your-email@example.com" }
+      { "label": "ApnaWholesale", "url": "https://apnawholesale1.odoo.com" }
     ],
-    "copyright": "Built with Python + JSON by Aarav Kumar Tripathy."
+    "credit": "Designed with curiosity. Built with Python & JSON by Aarav."
   }
 }
