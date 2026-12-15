@@ -38,7 +38,7 @@
         "label": "Ionic Thruster Demo",
         "tag": "HARDWARE",
         "caption": "Corona-discharge emitter & concentric collector ring benchtop airflow test (Team ASH/A).",
-        "video_url": "",
+        "video_url": "https://youtu.be/mnCmvxt2jn8?si=5mXu9eF4GLPobtJU&start=125&end=131",
         "poster": "assets/images/ionic-thruster.jpg",
         "demo_mode": "thruster"
       },
