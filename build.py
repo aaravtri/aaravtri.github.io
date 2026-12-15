@@ -2,17 +2,10 @@
 """
 Portfolio Builder for aaravtri
 Compiles site_data.json into a motion-heavy, zero-dependency index.html.
-Features:
-  - Animated splash intro curtain ("aarav.") with counter + spring wipe
-  - Interactive Video Showcase (MP4, YouTube auto-embed, or live Canvas propulsion sim)
-  - Project cards with image previews, automatic blueprint SVG fallbacks, and 3D tilt
-  - Dual-row opposite-direction marquee & color-blocked capability deck
-  - Interactive Dossier Modal + one-click Copy Email in Cobalt-Blue Footer
 """
 
 import html
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -317,7 +310,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       margin: 0 auto;
     }
 
-    /* ---------- TOP SCROLL PROGRESS BAR ---------- */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -329,49 +321,48 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       transition: width 0.08s linear;
     }
 
-    /* ---------- ANIMATED INTRO SPLASH CURTAIN ---------- */
+    /* ---------- HIGH-VISIBILITY INTRO CURTAIN ---------- */
     .intro-curtain {
       position: fixed;
       inset: 0;
-      z-index: 9999;
-      background: var(--cobalt);
-      color: var(--cream);
-      display: grid;
-      place-items: center;
+      width: 100vw;
+      height: 100vh;
+      z-index: 2147483647;
+      background-color: #1B4DFF;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(247, 201, 72, 0.18), transparent 45%),
+        radial-gradient(rgba(250, 246, 238, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      color: #FAF6EE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 24px;
       cursor: pointer;
-      transform: translateY(0%);
-      transition: transform 0.92s var(--ease-curtain), border-radius 0.92s var(--ease-curtain);
-      will-change: transform;
-    }
-
-    .intro-curtain::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(250, 246, 238, 0.12) 1px, transparent 1px);
-      background-size: 26px 26px;
-      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition: transform 0.85s var(--ease-curtain), opacity 0.65s ease;
+      will-change: transform, opacity;
     }
 
     .intro-curtain.is-exit {
-      transform: translateY(-108%);
-      border-bottom-left-radius: 48px;
-      border-bottom-right-radius: 48px;
+      transform: translate3d(0, -100%, 0);
+      opacity: 0.96;
       pointer-events: none;
     }
 
     .intro-curtain.is-done {
-      display: none;
+      display: none !important;
     }
 
     .intro-inner {
       position: relative;
       z-index: 2;
       text-align: center;
-      display: grid;
-      gap: 18px;
-      justify-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
     }
 
     .intro-badge {
@@ -381,44 +372,43 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       letter-spacing: 0.1em;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--gold);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      box-shadow: 3px 3px 0 var(--ink);
-      opacity: 0;
-      transform: translateY(10px) rotate(-2deg);
-      animation: introBadgeIn 0.55s var(--ease-spring) 0.08s forwards;
+      background: #F7C948;
+      color: #141414;
+      border: 2px solid #141414;
+      box-shadow: 3px 3px 0 #141414;
+      transform: rotate(-2deg);
     }
 
     .intro-wordmark {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(4.2rem, 13vw, 9.5rem);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(4.5rem, 14vw, 10rem);
       font-weight: 800;
       letter-spacing: -0.05em;
       line-height: 0.95;
+      color: #FAF6EE;
       display: inline-flex;
-      overflow: hidden;
-      padding: 8px 6px;
+      padding: 6px 8px;
     }
 
     .intro-char {
       display: inline-block;
-      transform: translateY(115%);
-      opacity: 0;
-      animation: introCharRise 0.72s var(--ease-spring) calc(0.14s + var(--i) * 0.055s) forwards;
+      animation: introBounceIn 0.65s var(--ease-spring) calc(var(--i) * 0.06s) both;
     }
 
     .intro-char.accent-dot {
-      color: var(--gold);
+      color: #F7C948;
+    }
+
+    @keyframes introBounceIn {
+      0% { opacity: 0; transform: translateY(36px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .intro-tagline {
       font-family: "Instrument Serif", Georgia, serif;
       font-style: italic;
       font-size: clamp(1.3rem, 3vw, 2rem);
-      color: rgba(250, 246, 238, 0.92);
-      opacity: 0;
-      animation: introFadeUp 0.6s var(--ease-spring) 0.42s forwards;
+      color: rgba(250, 246, 238, 0.94);
     }
 
     .intro-meter {
@@ -427,26 +417,24 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       gap: 12px;
       margin-top: 6px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: rgba(250, 246, 238, 0.88);
-      opacity: 0;
-      animation: introFadeUp 0.5s ease 0.35s forwards;
+      color: #FAF6EE;
     }
 
     .intro-bar {
-      width: 150px;
-      height: 8px;
+      width: 160px;
+      height: 9px;
       border-radius: 999px;
-      background: rgba(250, 246, 238, 0.22);
-      border: 1.5px solid var(--ink);
+      background: rgba(250, 246, 238, 0.25);
+      border: 2px solid #141414;
       overflow: hidden;
     }
 
     .intro-bar-fill {
       height: 100%;
       width: 0%;
-      background: var(--gold);
+      background: #F7C948;
       transition: width 0.06s linear;
     }
 
@@ -456,22 +444,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       font-family: "JetBrains Mono", monospace;
       font-size: 0.74rem;
       letter-spacing: 0.08em;
-      opacity: 0.68;
+      color: rgba(250, 246, 238, 0.75);
       text-transform: uppercase;
     }
 
-    @keyframes introCharRise {
-      to { transform: translateY(0%); opacity: 1; }
-    }
-    @keyframes introBadgeIn {
-      to { opacity: 1; transform: translateY(0) rotate(-2deg); }
-    }
-    @keyframes introFadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ---------- STICKY PILL NAVBAR ---------- */
+    /* ---------- NAVBAR ---------- */
     .topbar {
       position: sticky;
       top: 14px;
@@ -543,9 +520,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       box-shadow: 2px 2px 0 var(--ink);
     }
 
-    .nav-cta:hover {
-      background: var(--cobalt-dark) !important;
-    }
+    .nav-cta:hover { background: var(--cobalt-dark) !important; }
 
     /* ---------- HERO ---------- */
     .hero {
@@ -734,22 +709,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       cursor: pointer;
     }
 
-    .btn-primary {
-      background: var(--cobalt);
-      color: var(--cream);
-    }
-
-    .btn-secondary {
-      background: var(--card);
-      color: var(--ink);
-    }
+    .btn-primary { background: var(--cobalt); color: var(--cream); }
+    .btn-secondary { background: var(--card); color: var(--ink); }
 
     .btn-primary:hover, .btn-secondary:hover {
       transform: translate(-2px, -3px);
       box-shadow: 6px 6px 0 var(--ink);
     }
 
-    /* Hero Right Floating Stack */
     .hero-preview-stack {
       display: grid;
       gap: 14px;
@@ -804,28 +771,21 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       display: block;
     }
 
-    .hero-thumb-info {
-      display: grid;
-      gap: 2px;
-    }
-
+    .hero-thumb-info { display: grid; gap: 2px; }
     .hero-thumb-cat {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.68rem;
       font-weight: 700;
       color: var(--cobalt);
     }
-
     .hero-thumb-info strong {
       font-size: 0.96rem;
       color: var(--ink);
       line-height: 1.2;
     }
 
-    /* ---------- SECTION HEADERS ---------- */
-    .section {
-      padding: 44px 0 64px;
-    }
+    /* ---------- SECTIONS ---------- */
+    .section { padding: 44px 0 64px; }
 
     .section-head {
       display: flex;
@@ -866,7 +826,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       font-size: 0.96rem;
     }
 
-    /* ---------- VIDEO SHOWCASE MONITOR ---------- */
+    /* ---------- VIDEO SHOWCASE ---------- */
     .video-shell {
       background: var(--ink);
       color: var(--cream);
@@ -887,18 +847,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       gap: 12px;
     }
 
-    .window-dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .w-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 1.5px solid #000;
-    }
+    .window-dots { display: flex; align-items: center; gap: 7px; }
+    .w-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #000; }
     .w-dot.r { background: var(--coral); }
     .w-dot.y { background: var(--gold); }
     .w-dot.g { background: var(--mint); }
@@ -933,7 +883,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       position: absolute;
       left: 16px;
       bottom: 16px;
-      background: rgba(20, 20, 20, 0.82);
+      background: rgba(20, 20, 20, 0.84);
       border: 1.5px solid rgba(250, 246, 238, 0.35);
       color: var(--cream);
       font-family: "JetBrains Mono", monospace;
@@ -953,11 +903,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       gap: 14px;
     }
 
-    .reel-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .reel-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .reel-tab {
       display: inline-flex;
@@ -976,10 +922,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       transition: transform 0.2s var(--ease-spring), background 0.2s ease, color 0.2s ease;
     }
 
-    .reel-tab:hover {
-      transform: translateY(-2px);
-    }
-
+    .reel-tab:hover { transform: translateY(-2px); }
     .reel-tab.active {
       background: var(--cobalt);
       color: var(--cream);
@@ -996,13 +939,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border: 1.5px solid var(--ink);
     }
 
-    .reel-caption {
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      font-weight: 500;
-    }
+    .reel-caption { font-size: 0.95rem; color: var(--ink-soft); font-weight: 500; }
 
-    /* ---------- CAPABILITY DECK ("CALL ME IF YOU NEED") ---------- */
+    /* ---------- CAPABILITIES ---------- */
     .cap-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
@@ -1043,10 +982,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       place-items: center;
     }
 
-    .cap-icon svg {
-      width: 22px;
-      height: 22px;
-    }
+    .cap-icon svg { width: 22px; height: 22px; }
 
     .cap-cat {
       font-family: "JetBrains Mono", monospace;
@@ -1072,12 +1008,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       font-weight: 500;
     }
 
-    .cap-list li::before {
-      content: "→ ";
-      font-weight: 800;
-    }
+    .cap-list li::before { content: "→ "; font-weight: 800; }
 
-    /* ---------- DUAL-ROW OPPOSING MARQUEE ---------- */
+    /* ---------- DUAL MARQUEE ---------- */
     .marquee-band {
       margin: 24px 0 56px;
       padding: 28px 0;
@@ -1100,10 +1033,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       margin-bottom: 4px;
     }
 
-    .marquee-row {
-      overflow: hidden;
-      width: 100%;
-    }
+    .marquee-row { overflow: hidden; width: 100%; }
 
     .marquee-track {
       display: flex;
@@ -1112,13 +1042,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       animation: marqueeLeft 26s linear infinite;
     }
 
-    .marquee-row.reverse .marquee-track {
-      animation: marqueeRight 28s linear infinite;
-    }
-
-    .marquee-band:hover .marquee-track {
-      animation-play-state: paused;
-    }
+    .marquee-row.reverse .marquee-track { animation: marqueeRight 28s linear infinite; }
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
 
     .love-pill {
       display: inline-flex;
@@ -1132,16 +1057,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .love-pill:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-
-    .lp-name {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--cream);
-    }
+    .love-pill:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .lp-name { font-weight: 800; font-size: 0.95rem; color: var(--cream); }
 
     .lp-role {
       font-family: "JetBrains Mono", monospace;
@@ -1153,10 +1070,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       color: var(--cream);
     }
 
-    .marquee-row.reverse .lp-role {
-      background: var(--gold);
-      color: var(--ink);
-    }
+    .marquee-row.reverse .lp-role { background: var(--gold); color: var(--ink); }
 
     @keyframes marqueeLeft {
       from { transform: translateX(0); }
@@ -1168,12 +1082,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       to { transform: translateX(0); }
     }
 
-    /* ---------- FILTERABLE PROJECT DOSSIERS ---------- */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    /* ---------- PROJECT DOSSIERS ---------- */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .filter-btn {
       font-family: "Plus Jakarta Sans", sans-serif;
@@ -1190,7 +1100,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     .filter-btn:hover { transform: translateY(-2px); }
-
     .filter-btn.active {
       background: var(--cobalt);
       color: var(--cream);
@@ -1241,9 +1150,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       transition: transform 0.45s var(--ease-spring);
     }
 
-    .project-card:hover .project-img {
-      transform: scale(1.06);
-    }
+    .project-card:hover .project-img { transform: scale(1.06); }
 
     .blueprint-fallback {
       width: 100%;
@@ -1265,10 +1172,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       font-size: 0.78rem;
     }
 
-    .blueprint-fallback svg {
-      width: 78%;
-      max-width: 240px;
-    }
+    .blueprint-fallback svg { width: 78%; max-width: 240px; }
 
     .bp-label {
       position: absolute;
@@ -1320,19 +1224,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       flex-grow: 1;
     }
 
-    .project-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .dossier-code {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .dossier-code { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; font-weight: 700; color: var(--ink-soft); }
 
     .cat-badge {
       font-family: "JetBrains Mono", monospace;
@@ -1344,24 +1237,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border-radius: 999px;
     }
 
-    .project-title {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-    }
-
-    .project-summary {
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      flex-grow: 1;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    .project-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+    .project-summary { font-size: 0.95rem; color: var(--ink-soft); flex-grow: 1; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .tag-chip {
       font-family: "JetBrains Mono", monospace;
@@ -1382,16 +1260,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       gap: 10px;
     }
 
-    .open-dossier-cta {
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--cobalt);
-    }
-
-    .quick-links {
-      display: flex;
-      gap: 7px;
-    }
+    .open-dossier-cta { font-weight: 800; font-size: 0.9rem; color: var(--cobalt); }
+    .quick-links { display: flex; gap: 7px; }
 
     .mini-link {
       text-decoration: none;
@@ -1407,13 +1277,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     .mini-link.pdf-link { background: var(--gold); }
-    .mini-link:hover {
-      background: var(--cobalt);
-      color: var(--cream);
-      transform: translateY(-2px);
-    }
+    .mini-link:hover { background: var(--cobalt); color: var(--cream); transform: translateY(-2px); }
 
-    /* ---------- COBALT-BLUE FOOTER ---------- */
+    /* ---------- COBALT FOOTER ---------- */
     .cobalt-footer {
       margin-top: 56px;
       background: var(--cobalt);
@@ -1425,12 +1291,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       overflow: hidden;
     }
 
-    .footer-inner {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      gap: 20px;
-    }
+    .footer-inner { position: relative; z-index: 2; display: grid; gap: 20px; }
 
     .footer-eyebrow {
       display: inline-block;
@@ -1455,11 +1316,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       max-width: 15ch;
     }
 
-    .footer-sub {
-      max-width: 52ch;
-      font-size: 1.04rem;
-      color: rgba(250, 246, 238, 0.9);
-    }
+    .footer-sub { max-width: 52ch; font-size: 1.04rem; color: rgba(250, 246, 238, 0.9); }
 
     .footer-email-display {
       font-family: "JetBrains Mono", monospace;
@@ -1471,12 +1328,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       width: fit-content;
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 11px;
-      margin-top: 4px;
-    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 4px; }
 
     .footer-pill {
       text-decoration: none;
@@ -1493,10 +1345,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       transition: transform 0.22s var(--ease-spring), background 0.2s ease;
     }
 
-    .footer-pill.primary-pill {
-      background: var(--gold);
-    }
-
+    .footer-pill.primary-pill { background: var(--gold); }
     .footer-pill.ghost-pill {
       background: transparent;
       color: var(--cream);
@@ -1504,11 +1353,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       box-shadow: none;
     }
 
-    .footer-pill:hover {
-      background: var(--gold);
-      color: var(--ink);
-      transform: translate(-2px, -3px);
-    }
+    .footer-pill:hover { background: var(--gold); color: var(--ink); transform: translate(-2px, -3px); }
 
     .footer-giant-mark {
       font-size: clamp(4.5rem, 15vw, 11rem);
@@ -1564,13 +1409,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 14px; }
 
     .modal-close {
       width: 38px;
@@ -1584,10 +1423,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       box-shadow: 2px 2px 0 var(--ink);
     }
 
-    .modal-close:hover {
-      background: var(--coral);
-      color: var(--cream);
-    }
+    .modal-close:hover { background: var(--coral); color: var(--cream); }
 
     .modal-media-box {
       width: 100%;
@@ -1603,32 +1439,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     .modal-media-box.has-media { display: block; }
     .modal-media-box img,
     .modal-media-box video,
-    .modal-media-box iframe {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: 0;
-      display: block;
-    }
+    .modal-media-box iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
 
-    .modal-title {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-    }
-
-    .modal-body-text {
-      color: var(--ink-soft);
-      margin-bottom: 16px;
-    }
-
-    .modal-highlights {
-      list-style: none;
-      display: grid;
-      gap: 9px;
-      margin-bottom: 20px;
-    }
+    .modal-title { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .modal-body-text { color: var(--ink-soft); margin-bottom: 16px; }
+    .modal-highlights { list-style: none; display: grid; gap: 9px; margin-bottom: 20px; }
 
     .modal-highlights li {
       background: var(--card);
@@ -1639,19 +1454,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       font-weight: 500;
     }
 
-    .modal-highlights li::before {
-      content: "✦ ";
-      color: var(--cobalt);
-      font-weight: 800;
-    }
+    .modal-highlights li::before { content: "✦ "; color: var(--cobalt); font-weight: 800; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* ---------- TOAST ---------- */
     .toast {
       position: fixed;
       right: 20px;
@@ -1672,17 +1477,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       transition: opacity 0.25s ease, transform 0.25s var(--ease-spring);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* ---------- SCROLL REVEAL ---------- */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-
+    .reveal { opacity: 0; transform: translateY(24px); }
     .reveal.in-view {
       opacity: 1;
       transform: translateY(0);
@@ -1690,19 +1487,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   transform 0.65s var(--ease-spring) var(--stagger, 0ms);
     }
 
-    .cap-card.reveal.in-view {
-      transform: rotate(var(--card-rot));
-    }
-
-    .cap-card.reveal.in-view:hover {
-      transform: rotate(0deg) translateY(-8px) scale(1.02);
-    }
+    .cap-card.reveal.in-view { transform: rotate(var(--card-rot)); }
+    .cap-card.reveal.in-view:hover { transform: rotate(0deg) translateY(-8px) scale(1.02); }
 
     @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 46px 0 32px;
-      }
+      .hero { grid-template-columns: 1fr; padding: 46px 0 32px; }
       .doodle { display: none; }
     }
 
@@ -1710,15 +1499,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       .topbar { padding: 9px 14px; }
       .nav-links a:not(.nav-cta) { display: none; }
       .cobalt-footer { border-radius: 28px 28px 0 0; padding: 54px 0 32px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-      .intro-curtain { display: none !important; }
-      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -1739,7 +1519,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <span class="intro-skip-hint">Click anywhere to enter</span>
   </div>
 
-  <!-- NAVBAR -->
   <header class="topbar">
     <a class="brand" href="#top">
       <span class="brand-dot" aria-hidden="true"></span>
@@ -1754,7 +1533,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   </header>
 
   <main id="top">
-    <!-- HERO -->
     <section class="hero container">
       <svg class="doodle doodle-star" data-parallax="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
         <path d="M50 6 L61 36 L93 39 L67 59 L75 91 L50 72 L25 91 L33 59 L7 39 L39 36 Z" fill="#F7C948" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
@@ -1793,7 +1571,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </aside>
     </section>
 
-    <!-- VIDEO SHOWCASE -->
     <section id="previews" class="section container">
       <div class="section-head">
         <div>
@@ -1824,7 +1601,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- CAPABILITIES ("CALL ME IF YOU NEED") -->
     <section id="capabilities" class="section container">
       <div class="section-head">
         <div>
@@ -1835,14 +1611,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="cap-grid">__CAP_CARDS__</div>
     </section>
 
-    <!-- DUAL-ROW OPPOSING MARQUEE -->
     <div class="marquee-band" aria-label="Technologies and interests">
       <div class="marquee-kicker">✦ __MARQUEE_KICKER__ ✦</div>
       __MARQUEE_ROW_1__
       __MARQUEE_ROW_2__
     </div>
 
-    <!-- PROJECT DOSSIERS -->
     <section id="work" class="section container">
       <div class="section-head">
         <div>
@@ -1858,7 +1632,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </section>
   </main>
 
-  <!-- COBALT-BLUE FOOTER -->
   <footer id="contact" class="cobalt-footer">
     <div class="container footer-inner">
       <span class="footer-eyebrow">__FOOTER_EYEBROW__</span>
@@ -1874,7 +1647,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </footer>
 
-  <!-- PROJECT DOSSIER MODAL -->
   <div class="modal-backdrop" id="dossierModal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
@@ -1902,7 +1674,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const reels = JSON.parse(document.getElementById("reels-data").textContent || "[]");
       const projectMap = new Map(projects.map((p) => [p.id, p]));
 
-      // ---------- 1. ANIMATED INTRO CURTAIN ----------
+      // 1. Intro Curtain Controller
       const curtain = document.getElementById("introCurtain");
       const barFill = document.getElementById("introBarFill");
       const percentEl = document.getElementById("introPercent");
@@ -1918,7 +1690,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         document.body.classList.remove("intro-lock");
         setTimeout(() => {
           curtain.classList.add("is-done");
-        }, 950);
+        }, 900);
       }
 
       function playIntro() {
@@ -1931,18 +1703,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         if (percentEl) percentEl.textContent = "00%";
 
         introTimer = setInterval(() => {
-          introProgress += Math.floor(Math.random() * 11) + 6;
+          introProgress += 8;
           if (introProgress >= 100) {
             introProgress = 100;
             if (barFill) barFill.style.width = "100%";
             if (percentEl) percentEl.textContent = "100%";
             clearInterval(introTimer);
-            setTimeout(dismissIntro, 240);
+            setTimeout(dismissIntro, 260);
           } else {
             if (barFill) barFill.style.width = introProgress + "%";
             if (percentEl) percentEl.textContent = String(introProgress).padStart(2, "0") + "%";
           }
-        }, 70);
+        }, 75);
       }
 
       if (curtain) {
@@ -1958,7 +1730,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         });
       }
 
-      // ---------- 2. SCROLL PROGRESS BAR ----------
+      // 2. Scroll Progress
       const scrollBar = document.getElementById("scrollProgress");
       window.addEventListener("scroll", () => {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -1966,7 +1738,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         if (scrollBar) scrollBar.style.width = Math.min(100, Math.max(0, pct)) + "%";
       }, { passive: true });
 
-      // ---------- 3. SCROLL REVEAL ----------
+      // 3. Reveal
       const revealEls = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver((entries) => {
@@ -1982,7 +1754,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         revealEls.forEach((el) => el.classList.add("in-view"));
       }
 
-      // ---------- 4. VIDEO SHOWCASE (MP4 / YOUTUBE / LIVE CANVAS DEMO) ----------
+      // 4. Video Showcase
       const videoStage = document.getElementById("videoStage");
       const monitorTitle = document.getElementById("monitorTitle");
       const reelCaption = document.getElementById("reelCaption");
@@ -2004,8 +1776,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       function startInteractiveSim(canvas, mode) {
         const ctx = canvas.getContext("2d");
-        let w = (canvas.width = canvas.clientWidth || 960);
-        let h = (canvas.height = canvas.clientHeight || 540);
+        const w = (canvas.width = canvas.clientWidth || 960);
+        const h = (canvas.height = canvas.clientHeight || 540);
         let t = 0;
 
         const particles = Array.from({ length: 85 }, () => ({
@@ -2021,7 +1793,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           ctx.fillStyle = "#0D101B";
           ctx.fillRect(0, 0, w, h);
 
-          // Blueprint grid
           ctx.strokeStyle = "rgba(27, 77, 255, 0.18)";
           ctx.lineWidth = 1;
           for (let gx = 0; gx < w; gx += 36) {
@@ -2040,15 +1811,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               ctx.ellipse(cx, cy, 70 * i, 28 * i, Math.sin(t * 0.3) * 0.25, 0, Math.PI * 2);
               ctx.stroke();
               const ang = t * (1.2 / i) + i * 2;
-              const px = cx + Math.cos(ang) * 70 * i;
-              const py = cy + Math.sin(ang) * 28 * i;
               ctx.beginPath();
               ctx.fillStyle = i === 1 ? "#FF6B4A" : i === 2 ? "#F7C948" : "#1B4DFF";
-              ctx.arc(px, py, 7, 0, Math.PI * 2);
+              ctx.arc(cx + Math.cos(ang) * 70 * i, cy + Math.sin(ang) * 28 * i, 7, 0, Math.PI * 2);
               ctx.fill();
             }
           } else {
-            // Nozzle + supersonic plume / ion stream
             const nx = w * 0.28, cy = h * 0.5;
             ctx.strokeStyle = "#FAF6EE";
             ctx.lineWidth = 3;
@@ -2063,7 +1831,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             ctx.lineTo(nx + 75, cy + 48);
             ctx.stroke();
 
-            // Shock diamonds for shockwave mode
             if (mode === "shockwave") {
               for (let d = 0; d < 4; d++) {
                 const dx = nx + 100 + d * 78 + Math.sin(t * 6) * 4;
@@ -2093,7 +1860,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             });
           }
 
-          // HUD text
           ctx.fillStyle = "rgba(250, 246, 238, 0.8)";
           ctx.font = "700 13px 'JetBrains Mono', monospace";
           ctx.fillText("LIVE INTERACTIVE PREVIEW // MODE: " + mode.toUpperCase(), 20, 30);
@@ -2148,7 +1914,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       });
       if (reels.length) renderReel(0);
 
-      // ---------- 5. CATEGORY FILTERING ----------
+      // 5. Filter
       const filterBtns = document.querySelectorAll(".filter-btn");
       const cards = document.querySelectorAll(".project-card");
       filterBtns.forEach((btn) => {
@@ -2162,7 +1928,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         });
       });
 
-      // ---------- 6. 3D MOUSE TILT ON PROJECT CARDS ----------
+      // 6. Card Tilt
       document.querySelectorAll(".tilt-card").forEach((card) => {
         card.addEventListener("mousemove", (e) => {
           const r = card.getBoundingClientRect();
@@ -2175,7 +1941,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         });
       });
 
-      // ---------- 7. PROJECT DOSSIER MODAL ----------
+      // 7. Modal
       const modal = document.getElementById("dossierModal");
       const modalClose = document.getElementById("modalClose");
       const modalCode = document.getElementById("modalCode");
@@ -2278,7 +2044,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         if (e.key === "Escape" && modal.classList.contains("open")) closeDossier();
       });
 
-      // ---------- 8. COPY EMAIL + TOAST ----------
+      // 8. Copy Email
       const toast = document.getElementById("toast");
       let toastTimer = null;
       function showToast(msg) {
@@ -2301,7 +2067,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         });
       });
 
-      // ---------- 9. SUBTLE MOUSE PARALLAX ON HERO DOODLES ----------
+      // 9. Parallax
       const doodles = document.querySelectorAll("[data-parallax]");
       window.addEventListener("mousemove", (e) => {
         const rx = e.clientX / window.innerWidth - 0.5;
